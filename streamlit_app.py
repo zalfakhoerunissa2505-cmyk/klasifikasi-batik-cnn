@@ -43,7 +43,6 @@ hr {
     padding: 2.5rem 2rem 2rem 2rem !important;
 }
 
-/* Navigasi tombol kotak warna sogan */
 div[role="radiogroup"] {
     flex-direction: row !important;
     justify-content: center !important;
@@ -98,7 +97,6 @@ div[role="radiogroup"] label > div:first-child {
 </style>
 """, unsafe_allow_html=True)
 
-# Header bernuansa batik
 st.markdown("""
 <div style="display:flex; align-items:center; justify-content:space-between;
             background:#F5EBDC; padding:16px 24px; border-radius:10px;
@@ -164,7 +162,7 @@ def pindah_ke_klasifikasi():
 
 menu = st.radio(
     "Navigasi",
-    ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif"],
+    ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif", "Kamus Batik", "Tips Mengenali"],
     horizontal=True,
     label_visibility="collapsed",
     key="menu"
@@ -325,3 +323,70 @@ elif menu == "Sebaran Motif":
             st.dataframe(df_filter, use_container_width=True)
     else:
         st.info("Pilih minimal satu kategori acara untuk menampilkan grafik.")
+
+elif menu == "Kamus Batik":
+    st.title("Kamus Batik")
+    st.write("Glosarium istilah batik: alat, bahan, proses, dan motif.")
+    st.divider()
+
+    st.subheader("Alat & Bahan")
+    st.markdown("""
+    <div class="card">
+        <div class="label">Canting</div>
+        <div class="value">Alat untuk menggambar motif batik tulis dengan lilin malam.</div>
+        <div class="label">Cap</div>
+        <div class="value">Alat berbentuk stempel untuk membuat motif batik cap.</div>
+        <div class="label">Malam</div>
+        <div class="value">Lilin panas yang digunakan untuk menggambar motif pada kain.</div>
+        <div class="label">Soga</div>
+        <div class="value">Kayu yang menghasilkan warna coklat khas batik Jawa.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.subheader("Proses")
+    st.markdown("""
+    <div class="card">
+        <div class="label">Tulis</div>
+        <div class="value">Batik yang dibuat dengan canting, bukan cap.</div>
+        <div class="label">Nglorod</div>
+        <div class="value">Proses melelehkan lilin malam dengan air panas setelah pewarnaan.</div>
+        <div class="label">Wedel</div>
+        <div class="value">Kain batik yang sudah selesai diwarnai dan siap dipakai.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.subheader("Motif")
+    st.markdown("""
+    <div class="card">
+        <div class="label">Kawung</div>
+        <div class="value">Motif berbentuk buah kawung, melambangkan kesempurnaan.</div>
+        <div class="label">Mega Mendung</div>
+        <div class="value">Motif awan bergelombang dari Cirebon.</div>
+        <div class="label">Parang</div>
+        <div class="value">Motif garis miring menyerupai ombak atau bilah keris.</div>
+        <div class="label">Truntum</div>
+        <div class="value">Motif bintang kecil, melambangkan cinta yang tumbuh kembali.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+elif menu == "Tips Mengenali":
+    st.title("Tips Mengenali Motif")
+    st.write("Ciri visual yang membantu membedakan empat motif batik.")
+    st.divider()
+
+    tips = [
+        ("Kawung", "Perhatikan bentuk lonjong seperti buah kelapa yang tersusun rapi dan simetris. Biasanya berwarna coklat atau biru tua."),
+        ("Mega Mendung", "Cari awan bergelombang dengan gradasi warna biru. Garisnya melengkung lembut, bukan miring tajam."),
+        ("Parang", "Perhatikan garis miring diagonal yang menyerupai ombak atau bilah keris. Polanya berulang dan tegas."),
+        ("Truntum", "Cari bintang kecil yang tersebar merata di atas kain. Ukurannya kecil dan jaraknya teratur."),
+    ]
+
+    for nama, isi in tips:
+        st.markdown(f"""
+        <div class="card">
+            <h3 style="color:#5A3E2B; margin-top:0;">{nama}</h3>
+            <div class="value">{isi}</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.info("Gunakan gambar close-up agar ciri visual motif terlihat jelas.")
