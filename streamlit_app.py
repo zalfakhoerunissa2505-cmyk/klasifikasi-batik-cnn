@@ -21,17 +21,29 @@ hr { border: 1px solid #D9E2EC !important; }
     max-width: 1100px !important;
     padding: 2rem 2rem !important;
 }
-.stTabs [data-baseweb="tab-list"] { gap: 8px; }
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0;
+    justify-content: center;
+    border-bottom: 1px solid #D9E2EC;
+    margin-bottom: 24px;
+}
 .stTabs [data-baseweb="tab"] {
-    background: #E8EEF7;
-    border-radius: 6px;
-    padding: 8px 16px;
-    color: #1F3A5F !important;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 12px 24px;
+    color: #5A6B85 !important;
     font-weight: 500;
+    font-size: 15px;
 }
 .stTabs [aria-selected="true"] {
-    background: #1F3A5F !important;
-    color: white !important;
+    background: transparent !important;
+    color: #1F3A5F !important;
+    font-weight: 600;
+    border-bottom: 2px solid #1F3A5F;
+}
+.stTabs [data-baseweb="tab"]:hover {
+    color: #1F3A5F !important;
 }
 .card {
     background: white;
