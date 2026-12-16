@@ -1,6 +1,5 @@
 import streamlit as st
 import numpy as np
-import matplotlib.pyplot as plt
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 from PIL import Image
@@ -69,16 +68,21 @@ elif menu == "Coba CNN":
 
 elif menu == "Sebaran Motif":
     st.title("Sebaran Motif Batik di Indonesia")
-    SEBARAN = {
-        'Kawung': {'Jawa Tengah': 40, 'Yogyakarta': 35, 'Jawa Timur': 25},
-        'Mega_Mendung': {'Jawa Barat': 60, 'Cirebon': 30, 'Jawa Tengah': 10},
-        'Parang': {'Yogyakarta': 45, 'Jawa Tengah': 35, 'Jawa Timur': 20},
-        'Truntum': {'Jawa Tengah': 50, 'Yogyakarta': 30, 'Jawa Timur': 20}
+    st.caption("Data sebaran berdasarkan wilayah asal motif batik.")
+    
+    data = {
+        "Kawung": 3,          # Jawa Tengah, Yogyakarta, Surakarta
+        "Mega Mendung": 1,    # Cirebon, Jawa Barat
+        "Parang": 2,          # Yogyakarta, Surakarta
+        "Truntum": 1          # Kasunanan Surakarta
     }
-    fig, ax = plt.subplots()
-    motif = list(SEBARAN.keys())
-    total = [sum(SEBARAN[m].values()) for m in motif]
-    ax.bar(motif, total, color=['#1E90FF','#4169E1','#1C86EE','#6495ED'])
-    ax.set_ylabel("Jumlah")
-    ax.set_title("Sebaran Motif Batik di Indonesia")
-    st.pyplot(fig)
+    
+    st.bar_chart(data)
+    
+    st.markdown("""
+    **Keterangan wilayah:**
+    - **Kawung:** Jawa Tengah, Yogyakarta, Surakarta
+    - **Mega Mendung:** Cirebon, Jawa Barat
+    - **Parang:** Yogyakarta, Surakarta
+    - **Truntum:** Kasunanan Surakarta
+    """)
