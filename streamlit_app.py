@@ -1,11 +1,15 @@
 import streamlit as st
 import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 from PIL import Image
 import urllib.request
 import os
 import pandas as pd
+
 st.markdown("""
 <style>
 .stApp {
@@ -22,6 +26,7 @@ hr { border: 1px solid #FFB6C1 !important; }
 }
 </style>
 """, unsafe_allow_html=True)
+
 MODEL_PATH = "batik_cnn_model.h5"
 MODEL_URL = "https://github.com/zalfakhoerunissa2505-cmyk/klasifikasi-batik-cnn/releases/download/MODEL-CNN-BATIK/batik_cnn_model.h5"
 
@@ -43,7 +48,8 @@ DESKRIPSI = {
 }
 
 tab1, tab2, tab3, tab4 = st.tabs(["Selamat Datang", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
-with tab1:  
+
+with tab1:
     st.title("Klasifikasi Motif Batik CNN")
     st.write("Aplikasi ini digunakan untuk mengetahui suatu gambar batik termasuk ke dalam motif Kawung, Mega Mendung, Parang, atau Truntum.")
     st.divider()
@@ -68,7 +74,6 @@ with tab2:
     - **Dosen Pengampu:** Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc
     - **Universitas:** Universitas Pendidikan Indonesia
     """)
-    
 
 with tab3:
     st.title("Klasifikasi Batik")
@@ -145,12 +150,29 @@ with tab4:
         ],
     )
 
+    fig, ax = plt.subplots(figsize=(10, 5))
+    kategori = df_pemakaian.index.tolist()
+
     if mode == 'Batang Bertumpuk (Stacked)':
-        st.bar_chart(df_pemakaian, stack=True)
+        bottom = np.zeros(len(df_pemakaian))
+        for motif in df_pemakaian.columns:
+            ax.bar(kategori, df_pemakaian[motif], bottom=bottom, label=motif)
+            bottom += df_pemakaian[motif].values
     elif mode == 'Batang Berdampingan (Grouped)':
-        st.bar_chart(df_pemakaian, stack=False)
+        x = np.arange(len(kategori))
+        lebar = 0.2
+        for i, motif in enumerate(df_pemakaian.columns):
+            ax.bar(x + i*lebar, df_pemakaian[motif], width=lebar, label=motif)
+        ax.set_xticks(x + lebar*1.5)
+        ax.set_xticklabels(kategori, rotation=15)
     else:
-        st.area_chart(df_pemakaian)
+        df_pemakaian.plot(kind='area', ax=ax, alpha=0.5)
+
+    ax.set_xlabel("Jenis Batik")
+    ax.set_ylabel("Jumlah Pemakaian")
+    ax.set_title("Analisis Pemakaian Motif Batik Indonesia")
+    ax.legend()
+    st.pyplot(fig)
 
     with st.expander('Lihat Rincian Angka Pemakaian'):
         st.dataframe(df_pemakaian, use_container_width=True)
