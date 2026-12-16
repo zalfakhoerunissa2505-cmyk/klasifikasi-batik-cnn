@@ -55,7 +55,7 @@ with tab1:
     - Menampilkan data pemakaian motif batik berdasarkan kategori acara.
     """)
     st.divider()
-    st.write("Pilih menu **Klasifikasi Batik** di sidebar untuk mencoba prediksi, atau menu **Sebaran Motif** untuk melihat grafik pemakaian.")
+    st.write("Pilih menu **Klasifikasi Batik** untuk mencoba prediksi, atau menu **Sebaran Motif** untuk melihat grafik pemakaian.")
 
 with tab2:
     st.title("Identitas")
