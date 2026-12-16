@@ -171,10 +171,7 @@ with tab3:
 
             arr = np.array(img) / 255.0
             arr = np.expand_dims(arr, axis=0)
-            mulai = time.time()
             preds = model.predict(arr)[0]
-            selesai = time.time()
-
             hasil = {CLASS_NAMES[i]: float(preds[i]) for i in range(len(CLASS_NAMES))}
             teratas = max(hasil, key=hasil.get)
             confidence = hasil[teratas]
@@ -184,24 +181,23 @@ with tab3:
                     "Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. "
                     "Kemungkinan ini adalah motif batik lain atau bukan gambar batik."
                 )
+            else:
+                st.subheader("Hasil Prediksi")
+                st.success(f"**Motif terdeteksi: {teratas}**")
+                st.write(f"Confidence: {confidence*100:.1f}%")
 
-            st.subheader("Hasil Prediksi")
-            st.success(f"**Motif terdeteksi: {teratas}** — confidence {confidence*100:.1f}%")
-            st.caption(f"Waktu prediksi: {selesai - mulai:.2f} detik")
+                df_prob = pd.DataFrame({
+                    "Motif": list(hasil.keys()),
+                    "Probabilitas (%)": [v * 100 for v in hasil.values()]
+                })
+                chart_prob = alt.Chart(df_prob).mark_bar().encode(
+                    x=alt.X("Motif:N", title="Motif"),
+                    y=alt.Y("Probabilitas (%):Q", title="Probabilitas (%)"),
+                    color=alt.Color("Motif:N", legend=None),
+                    tooltip=["Motif", "Probabilitas (%)"]
+                )
+                st.altair_chart(chart_prob, use_container_width=True)
 
-            df_prob = pd.DataFrame({
-                "Motif": list(hasil.keys()),
-                "Probabilitas (%)": [v * 100 for v in hasil.values()]
-            })
-            chart_prob = alt.Chart(df_prob).mark_bar().encode(
-                x=alt.X("Motif:N", title="Motif"),
-                y=alt.Y("Probabilitas (%):Q", title="Probabilitas (%)"),
-                color=alt.Color("Motif:N", legend=None),
-                tooltip=["Motif", "Probabilitas (%)"]
-            )
-            st.altair_chart(chart_prob, use_container_width=True)
-
-            if confidence >= 0.70:
                 info = DESKRIPSI[teratas]
                 st.markdown(f"""
                 <div class="card">
