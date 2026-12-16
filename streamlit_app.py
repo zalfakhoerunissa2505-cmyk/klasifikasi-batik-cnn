@@ -267,6 +267,35 @@ elif menu == "Identitas":
         </div>
         """, unsafe_allow_html=True)
 
+elif menu == "Tentang Aplikasi":
+    st.title("Tentang Aplikasi")
+    st.write("Informasi singkat tentang aplikasi klasifikasi motif batik.")
+    st.divider()
+
+    st.subheader("Tujuan")
+    st.write(
+        "Aplikasi ini dibuat untuk membantu mengenali motif batik Indonesia "
+        "menggunakan model Convolutional Neural Network (CNN). Pengguna dapat "
+        "mengunggah gambar batik dan melihat hasil klasifikasi beserta "
+        "keterangan motifnya."
+    )
+
+    st.subheader("Fitur")
+    st.markdown("""
+    - Klasifikasi motif batik (Kawung, Mega Mendung, Parang, Truntum)
+    - Grafik skor probabilitas tiap motif
+    - Keterangan asal daerah, ciri visual, dan makna filosofi
+    - Data pemakaian motif berdasarkan kategori acara
+    - Kamus istilah batik dan tips mengenali motif
+    """)
+
+    st.subheader("Catatan")
+    st.write(
+        "Data pemakaian motif pada menu Sebaran Motif bersifat simulasi. "
+        "Hasil klasifikasi bergantung pada kualitas gambar yang diunggah."
+    )
+
+
 elif menu == "Klasifikasi Batik":
     st.title("Klasifikasi Batik")
     uploaded = st.file_uploader("Unggah gambar batik", type=["jpg", "jpeg", "png"])
@@ -423,38 +452,3 @@ elif menu == "Tips Mengenali":
         </div>
         """, unsafe_allow_html=True)
 
-elif menu == "Tentang Aplikasi":
-    st.title("Tentang Aplikasi")
-    st.write("Informasi singkat tentang aplikasi klasifikasi motif batik.")
-    st.divider()
-
-    st.subheader("Tujuan")
-    st.write(
-        "Aplikasi ini dibuat untuk membantu mengenali motif batik Indonesia "
-        "menggunakan model Convolutional Neural Network (CNN). Pengguna dapat "
-        "mengunggah gambar batik dan melihat hasil klasifikasi beserta "
-        "keterangan motifnya."
-    )
-
-    st.subheader("Fitur")
-    st.markdown("""
-    - Klasifikasi motif batik (Kawung, Mega Mendung, Parang, Truntum)
-    - Grafik skor probabilitas tiap motif
-    - Keterangan asal daerah, ciri visual, dan makna filosofi
-    - Data pemakaian motif berdasarkan kategori acara
-    - Kamus istilah batik dan tips mengenali motif
-    """)
-
-    st.subheader("Teknologi")
-    st.markdown("""
-    - Model: CNN (3 blok Conv2D + MaxPooling, Dense 128, Dense 4)
-    - Input: citra 224 × 224 piksel, RGB
-    - Framework: TensorFlow/Keras
-    - Antarmuka: Streamlit
-    """)
-
-    st.subheader("Catatan")
-    st.write(
-        "Data pemakaian motif pada menu Sebaran Motif bersifat simulasi. "
-        "Hasil klasifikasi bergantung pada kualitas gambar yang diunggah."
-    )
