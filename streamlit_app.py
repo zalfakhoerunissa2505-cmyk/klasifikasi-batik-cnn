@@ -6,7 +6,13 @@ from PIL import Image
 import urllib.request
 import os
 import pandas as pd
-
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #EAF3FF 0%, #F5F9FF 50%, #FFFFFF 100%);
+}
+</style>
+""", unsafe_allow_html=True)
 st.set_page_config(page_title="Klasifikasi Motif Batik CNN", layout="wide")
 st.markdown("""
 <style>
