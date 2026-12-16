@@ -15,6 +15,11 @@ h1 { color: #C2185B !important; }
 h2 { color: #E91E63 !important; }
 h3 { color: #D81B60 !important; }
 hr { border: 1px solid #FFB6C1 !important; }
+.block-container {
+    max-width: 1100px !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+}
 </style>
 """, unsafe_allow_html=True)
 MODEL_PATH = "batik_cnn_model.h5"
