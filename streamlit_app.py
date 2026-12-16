@@ -18,7 +18,7 @@ h1, h2, h3 { color: #1F3A5F !important; font-weight: 600; }
 hr { border: 1px solid #D9E2EC !important; }
 .block-container {
     max-width: 1100px !important;
-    padding: 1.5rem 2rem 2rem 2rem !important;
+    padding: 2.5rem 2rem 2rem 2rem !important;
 }
 
 /* Navigasi tombol kotak */
@@ -135,6 +135,9 @@ SEBARAN = {
 if "menu" not in st.session_state:
     st.session_state.menu = "Beranda"
 
+def pindah_ke_klasifikasi():
+    st.session_state.menu = "Klasifikasi Batik"
+
 menu = st.radio(
     "Navigasi",
     ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif"],
@@ -159,9 +162,7 @@ if menu == "Beranda":
     - **Truntum** — Kasunanan Surakarta
     """)
     st.divider()
-    if st.button("Buka Klasifikasi Batik"):
-        st.session_state.menu = "Klasifikasi Batik"
-        st.rerun()
+    st.button("Buka Klasifikasi Batik", on_click=pindah_ke_klasifikasi)
 
 elif menu == "Identitas":
     st.title("Identitas")
