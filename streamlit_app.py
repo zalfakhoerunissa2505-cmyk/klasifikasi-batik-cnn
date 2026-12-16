@@ -196,7 +196,7 @@ def pindah_ke_klasifikasi():
 
 menu = st.radio(
     "Navigasi",
-    ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif", "Kamus Batik", "Tips Mengenali", "Tentang Aplikasi"],
+    ["Beranda", "Identitas", "Tentang Aplikasi", "Klasifikasi Batik", "Sebaran Motif", "Kamus Batik", "Tips Mengenali"],
     horizontal=True,
     label_visibility="collapsed",
     key="menu"
