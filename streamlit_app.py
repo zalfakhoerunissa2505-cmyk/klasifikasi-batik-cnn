@@ -5,6 +5,7 @@ from tensorflow.keras.preprocessing import image
 from PIL import Image
 import urllib.request
 import os
+import pandas as pd
 
 st.set_page_config(page_title="Klasifikasi Motif Batik CNN", layout="wide")
 
@@ -28,13 +29,19 @@ DESKRIPSI = {
     'Truntum': "Motif Truntum berbentuk bintang kecil yang tersebar di atas kain. Melambangkan cinta yang tumbuh kembali dan kesetiaan."
 }
 
-menu = st.sidebar.radio("Menu", ["Selamat Datang", "Coba CNN", "Sebaran Motif"])
+menu = st.sidebar.radio("Menu", ["Selamat Datang", "Identitas", "Coba CNN", "Sebaran Motif"])
 
 if menu == "Selamat Datang":
     st.title("Klasifikasi Motif Batik CNN")
-    st.write("Aplikasi ini menggunakan CNN untuk mengklasifikasikan motif batik ke dalam 4 kategori: Kawung, Mega Mendung, Parang, dan Truntum.")
+    st.write(
+        "Selamat datang di aplikasi klasifikasi motif batik berbasis CNN. "
+        "Aplikasi ini dapat mengenali 4 motif batik: Kawung, Mega Mendung, Parang, dan Truntum."
+    )
+    st.write("Silakan pilih menu di sidebar untuk mulai menggunakan aplikasi.")
+
+elif menu == "Identitas":
+    st.title("Identitas")
     st.markdown("""
-    ### Identitas
     - **Nama:** Zalfa Khoerunissa
     - **NIM:** 2603101
     - **Kelas:** Fisika-1A
@@ -67,22 +74,63 @@ elif menu == "Coba CNN":
             st.write(DESKRIPSI[teratas])
 
 elif menu == "Sebaran Motif":
-    st.title("Sebaran Motif Batik di Indonesia")
-    st.caption("Data sebaran berdasarkan wilayah asal motif batik.")
-    
-    data = {
-        "Kawung": 3,          # Jawa Tengah, Yogyakarta, Surakarta
-        "Mega Mendung": 1,    # Cirebon, Jawa Barat
-        "Parang": 2,          # Yogyakarta, Surakarta
-        "Truntum": 1          # Kasunanan Surakarta
+    st.title("Analisis Pemakaian Motif Batik Indonesia")
+    st.write("Data simulasi frekuensi pemakaian motif batik berdasarkan kategori acara.")
+
+    kawung = {
+        'Kerja & Kantor': 1450,
+        'Seragam Instansi': 950,
+        'Acara Resmi': 720,
+        'Kasual & Harian': 410,
+        'Pernikahan & Adat': 320,
     }
-    
-    st.bar_chart(data)
-    
-    st.markdown("""
-    **Keterangan wilayah:**
-    - **Kawung:** Jawa Tengah, Yogyakarta, Surakarta
-    - **Mega Mendung:** Cirebon, Jawa Barat
-    - **Parang:** Yogyakarta, Surakarta
-    - **Truntum:** Kasunanan Surakarta
-    """)
+
+    mega_mendung = {
+        'Kerja & Kantor': 890,
+        'Seragam Instansi': 640,
+        'Acara Resmi': 530,
+        'Kasual & Harian': 1850,
+        'Pernikahan & Adat': 280,
+    }
+
+    parang = {
+        'Kerja & Kantor': 610,
+        'Seragam Instansi': 420,
+        'Acara Resmi': 1480,
+        'Kasual & Harian': 210,
+        'Pernikahan & Adat': 1390,
+    }
+
+    truntum = {
+        'Kerja & Kantor': 340,
+        'Seragam Instansi': 250,
+        'Acara Resmi': 860,
+        'Kasual & Harian': 190,
+        'Pernikahan & Adat': 1720,
+    }
+
+    df_pemakaian = pd.DataFrame({
+        'Kawung': kawung,
+        'Mega Mendung': mega_mendung,
+        'Parang': parang,
+        'Truntum': truntum,
+    })
+
+    mode = st.radio(
+        'Pilih Mode Tampilan Grafik:',
+        [
+            'Batang Bertumpuk (Stacked)',
+            'Batang Berdampingan (Grouped)',
+            'Grafik Area (Tren)',
+        ],
+    )
+
+    if mode == 'Batang Bertumpuk (Stacked)':
+        st.bar_chart(df_pemakaian, stack=True)
+    elif mode == 'Batang Berdampingan (Grouped)':
+        st.bar_chart(df_pemakaian, stack=False)
+    else:
+        st.area_chart(df_pemakaian)
+
+    with st.expander('Lihat Rincian Angka Pemakaian'):
+        st.dataframe(df_pemakaian, use_container_width=True)
