@@ -29,7 +29,7 @@ DESKRIPSI = {
     'Truntum': "Motif Truntum berbentuk bintang kecil yang tersebar di atas kain. Melambangkan cinta yang tumbuh kembali dan kesetiaan."
 }
 
-menu = st.sidebar.radio("Menu", ["Selamat Datang", "Identitas", "Coba CNN", "Sebaran Motif"])
+menu = st.sidebar.radio("Menu", ["Selamat Datang", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
 
 if menu == "Selamat Datang":
     st.title("Klasifikasi Motif Batik CNN")
