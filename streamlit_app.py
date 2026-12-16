@@ -186,6 +186,21 @@ if menu == "Beranda":
     - **Truntum** — Kasunanan Surakarta
     """)
     st.divider()
+
+    with st.expander("Tentang Batik & UNESCO"):
+        st.write(
+            "Batik Indonesia diakui UNESCO sebagai Warisan Budaya Takbenda "
+            "pada 2 Oktober 2009. Pengakuan ini mencakup proses membatik, "
+            "motif, serta nilai filosofis yang diwariskan dari generasi ke "
+            "generasi. Tanggal 2 Oktober kemudian ditetapkan sebagai Hari "
+            "Batik Nasional."
+        )
+        st.write(
+            "Motif batik tidak hanya berfungsi sebagai hiasan, tetapi juga "
+            "mengandung makna simbolis yang berkaitan dengan status sosial, "
+            "lingkungan, dan nilai kehidupan masyarakat Jawa."
+        )
+
     st.button("Buka Klasifikasi Batik", on_click=pindah_ke_klasifikasi)
 
 elif menu == "Identitas":
@@ -195,10 +210,11 @@ elif menu == "Identitas":
     with col1:
         st.markdown("""
         <div class="card">
-            <h3 style="color:#5A3E2B;">Profil Pembuat</h3>
+            <h3 style="color:#5A3E2B;">Profil</h3>
             <div class="label">Nama</div><div class="value">Zalfa Khoerunissa</div>
             <div class="label">NIM</div><div class="value">2603101</div>
             <div class="label">Kelas</div><div class="value">Fisika-1A</div>
+            <div class="label">Program Studi</div><div class="value">Fisika</div>
             <div class="label">Mata Kuliah</div><div class="value">Algoritma dan Pemrograman</div>
             <div class="label">Dosen Pengampu</div>
             <div class="value">Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc</div>
