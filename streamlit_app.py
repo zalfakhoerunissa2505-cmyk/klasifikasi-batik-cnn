@@ -153,16 +153,40 @@ with tab4:
         'Truntum': truntum,
     })
 
+    mode = st.radio(
+        'Pilih Mode Tampilan Grafik:',
+        [
+            'Batang Bertumpuk (Stacked)',
+            'Batang Berdampingan (Grouped)',
+            'Grafik Area (Tren)',
+        ],
+    )
+
     import altair as alt
 
     df_long = df_pemakaian.reset_index().melt(id_vars='index', var_name='Motif', value_name='Jumlah')
     df_long = df_long.rename(columns={'index': 'Kategori Acara'})
 
-    chart = alt.Chart(df_long).mark_bar().encode(
-        x=alt.X('Kategori Acara:N', title='Jenis Pemakaian'),
-        y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
-        color='Motif:N'
-    )
+    if mode == 'Batang Bertumpuk (Stacked)':
+        chart = alt.Chart(df_long).mark_bar().encode(
+            x=alt.X('Kategori Acara:N', title='Jenis Batik'),
+            y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
+            color='Motif:N'
+        )
+    elif mode == 'Batang Berdampingan (Grouped)':
+        chart = alt.Chart(df_long).mark_bar().encode(
+            x=alt.X('Kategori Acara:N', title='Jenis Batik'),
+            y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
+            color='Motif:N',
+            xOffset='Motif:N'
+        )
+    else:
+        chart = alt.Chart(df_long).mark_area().encode(
+            x=alt.X('Kategori Acara:N', title='Jenis Batik'),
+            y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
+            color='Motif:N'
+        )
+
     st.altair_chart(chart, use_container_width=True)
 
     with st.expander('Lihat Rincian Angka Pemakaian'):
