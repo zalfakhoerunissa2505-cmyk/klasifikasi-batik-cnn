@@ -17,19 +17,23 @@ st.markdown("""
 
 html, body, [class*="css"] {
     font-family: 'Poppins', sans-serif;
+    color: #2B1B0E !important;
 }
 h1, h2, h3 {
     font-family: 'Playfair Display', serif !important;
-    color: #5A3E2B !important;
+    color: #3E2415 !important;
     font-weight: 700;
+}
+p, li, span, label, div {
+    color: #2B1B0E;
 }
 .stApp {
     background-color: #FDF8F0;
     background-image:
         repeating-linear-gradient(
             45deg,
-            rgba(201,166,107,0.05) 0px,
-            rgba(201,166,107,0.05) 2px,
+            rgba(201,166,107,0.06) 0px,
+            rgba(201,166,107,0.06) 2px,
             transparent 2px,
             transparent 12px
         ),
@@ -58,7 +62,7 @@ div[role="radiogroup"] label {
     border: 2px solid #8B5E3C !important;
     border-radius: 10px !important;
     padding: 12px 20px !important;
-    color: #5A3E2B !important;
+    color: #3E2415 !important;
     font-weight: 600 !important;
     font-size: 15px !important;
     cursor: pointer !important;
@@ -73,8 +77,8 @@ div[role="radiogroup"] label:hover {
 div[role="radiogroup"] label[data-checked="true"] {
     background: #8B5E3C !important;
     color: #FFF8EC !important;
-    border-color: #5A3E2B !important;
-    box-shadow: 0 3px 0 #5A3E2B !important;
+    border-color: #3E2415 !important;
+    box-shadow: 0 3px 0 #3E2415 !important;
     transform: translateY(1px);
 }
 div[role="radiogroup"] label > div:first-child {
@@ -90,14 +94,15 @@ div[role="radiogroup"] label > div:first-child {
     box-shadow: 0 1px 3px rgba(90,62,43,0.06);
 }
 .label {
-    color: #8B6F4E;
+    color: #6B4A2E;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 2px;
+    font-weight: 600;
 }
 .value {
-    color: #3E2C1C;
+    color: #2B1B0E;
     font-size: 16px;
     font-weight: 500;
     margin-bottom: 12px;
@@ -111,10 +116,10 @@ st.markdown("""
             border:1px solid #E3D4B8; margin-bottom:16px;">
     <div>
         <div style="font-family:'Playfair Display',serif; font-size:24px;
-                    font-weight:700; color:#5A3E2B;">Klasifikasi Motif Batik</div>
-        <div style="font-size:13px; color:#8B6F4E;">Universitas Pendidikan Indonesia</div>
+                    font-weight:700; color:#3E2415;">Klasifikasi Motif Batik</div>
+        <div style="font-size:13px; color:#6B4A2E;">Universitas Pendidikan Indonesia</div>
     </div>
-    <div style="font-size:13px; color:#8B6F4E;">Algoritma dan Pemrograman</div>
+    <div style="font-size:13px; color:#6B4A2E;">Algoritma dan Pemrograman</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -216,7 +221,7 @@ elif menu == "Identitas":
     with col1:
         st.markdown("""
         <div class="card">
-            <h3 style="color:#5A3E2B;">Profil</h3>
+            <h3 style="color:#3E2415;">Profil</h3>
             <div class="label">Nama</div><div class="value">Zalfa Khoerunissa</div>
             <div class="label">NIM</div><div class="value">2603101</div>
             <div class="label">Kelas</div><div class="value">Fisika-1A</div>
@@ -231,7 +236,7 @@ elif menu == "Identitas":
     with col2:
         st.markdown("""
         <div class="card">
-            <h3 style="color:#5A3E2B;">Spesifikasi Model</h3>
+            <h3 style="color:#3E2415;">Spesifikasi Model</h3>
             <div class="label">Arsitektur</div>
             <div class="value">CNN — 3 blok Conv2D + MaxPooling, Dense 128, Dense 4</div>
             <div class="label">Input</div><div class="value">Citra 224 × 224 piksel, RGB</div>
@@ -286,7 +291,7 @@ elif menu == "Klasifikasi Batik":
                 info = DESKRIPSI[teratas]
                 st.markdown(f"""
                 <div class="card">
-                    <h3 style="color:#5A3E2B; margin-top:0;">Tentang Motif {teratas}</h3>
+                    <h3 style="color:#3E2415; margin-top:0;">Tentang Motif {teratas}</h3>
                     <div class="label">Asal Daerah</div><div class="value">{info['asal']}</div>
                     <div class="label">Ciri Visual</div><div class="value">{info['ciri']}</div>
                     <div class="label">Makna Filosofi</div><div class="value">{info['makna']}</div>
@@ -392,7 +397,7 @@ elif menu == "Tips Mengenali":
     for nama, isi in tips:
         st.markdown(f"""
         <div class="card">
-            <h3 style="color:#5A3E2B; margin-top:0;">{nama}</h3>
+            <h3 style="color:#3E2415; margin-top:0;">{nama}</h3>
             <div class="value">{isi}</div>
         </div>
         """, unsafe_allow_html=True)
