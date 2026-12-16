@@ -4,15 +4,16 @@ import matplotlib.pyplot as plt
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing import image
 from PIL import Image
-import gdown
+import urllib.request
 import os
 
 st.set_page_config(page_title="Klasifikasi Motif Batik CNN", layout="wide")
 
 MODEL_PATH = "batik_cnn_model.h5"
-FILE_ID = "https://drive.google.com/file/d/1rj9E8kpO-j-sKvyEg9jRtFpZph5PQ2B7/view?usp=sharing"
+MODEL_URL = "https://github.com/zalfakhoerunissa2505-cmyk/klasifikasi-batik-cnn/releases/download/MODEL-CNN-BATIK/batik_cnn_model.h5"
+
 if not os.path.exists(MODEL_PATH):
-    gdown.download(f"https://drive.google.com/uc?id={FILE_ID}", MODEL_PATH, quiet=False)
+    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
 
 @st.cache_resource
 def load_my_model():
@@ -39,7 +40,7 @@ if menu == "Selamat Datang":
     - **NIM:** 2603101
     - **Kelas:** Fisika-1A
     - **Mata Kuliah:** Algoritma dan Pemrograman
-    - **Dosen Pengampu:** Dr. Selly Feranie,M.Si , Lathifa Nur Ramdhania,M.Sc
+    - **Dosen Pengampu:** Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc
     - **Universitas:** Universitas Pendidikan Indonesia
     """)
 

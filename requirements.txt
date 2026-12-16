@@ -4,4 +4,3 @@ numpy<2
 streamlit
 pillow
 matplotlib
-gdown
