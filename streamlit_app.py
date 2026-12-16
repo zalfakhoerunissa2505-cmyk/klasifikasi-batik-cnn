@@ -168,17 +168,27 @@ with tab3:
                 f'style="border-radius:8px; border:1px solid #D9E2EC;" />',
                 unsafe_allow_html=True
             )
+
             arr = np.array(img) / 255.0
             arr = np.expand_dims(arr, axis=0)
             mulai = time.time()
             preds = model.predict(arr)[0]
             selesai = time.time()
+
             hasil = {CLASS_NAMES[i]: float(preds[i]) for i in range(len(CLASS_NAMES))}
             teratas = max(hasil, key=hasil.get)
             confidence = hasil[teratas]
+
+            if confidence < 0.70:
+                st.warning(
+                    "Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. "
+                    "Kemungkinan ini adalah motif batik lain atau bukan gambar batik."
+                )
+
             st.subheader("Hasil Prediksi")
             st.success(f"**Motif terdeteksi: {teratas}** — confidence {confidence*100:.1f}%")
             st.caption(f"Waktu prediksi: {selesai - mulai:.2f} detik")
+
             df_prob = pd.DataFrame({
                 "Motif": list(hasil.keys()),
                 "Probabilitas (%)": [v * 100 for v in hasil.values()]
@@ -190,23 +200,20 @@ with tab3:
                 tooltip=["Motif", "Probabilitas (%)"]
             )
             st.altair_chart(chart_prob, use_container_width=True)
-            info = DESKRIPSI[teratas]
-            st.markdown(f"""
-            <div class="card">
-                <h3 style="color:#1F3A5F; margin-top:0;">Tentang Motif {teratas}</h3>
-                <div class="label">Asal Daerah</div><div class="value">{info['asal']}</div>
-                <div class="label">Ciri Visual</div><div class="value">{info['ciri']}</div>
-                <div class="label">Makna Filosofi</div><div class="value">{info['makna']}</div>
-            </div>
-            """, unsafe_allow_html=True)
-            if confidence < 0.70:
-                st.warning(
-                    "Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. "
-                    "Kemungkinan ini adalah motif batik lain atau bukan gambar batik."
-                )
+
+            if confidence >= 0.70:
+                info = DESKRIPSI[teratas]
+                st.markdown(f"""
+                <div class="card">
+                    <h3 style="color:#1F3A5F; margin-top:0;">Tentang Motif {teratas}</h3>
+                    <div class="label">Asal Daerah</div><div class="value">{info['asal']}</div>
+                    <div class="label">Ciri Visual</div><div class="value">{info['ciri']}</div>
+                    <div class="label">Makna Filosofi</div><div class="value">{info['makna']}</div>
+                </div>
+                """, unsafe_allow_html=True)
+
         except Exception as e:
             st.error(f"Gagal memproses gambar: {e}")
-
 with tab4:
     st.title("Sebaran Pemakaian Motif Batik")
     st.write("Data simulasi frekuensi pemakaian motif batik berdasarkan kategori acara.")
