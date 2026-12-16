@@ -79,25 +79,27 @@ with tab3:
     st.title("Klasifikasi Batik")
     uploaded = st.file_uploader("Unggah gambar batik", type=["jpg", "jpeg", "png"])
     if uploaded:
-        img = Image.open(uploaded).convert("RGB").resize((224, 224))
-        st.image(img, caption="Gambar yang diunggah", width=300)
-        arr = np.array(img) / 255.0
-        arr = np.expand_dims(arr, axis=0)
-        preds = model.predict(arr)[0]
-        hasil = {CLASS_NAMES[i]: float(preds[i]) for i in range(len(CLASS_NAMES))}
-        teratas = max(hasil, key=hasil.get)
-        confidence = hasil[teratas]
+        try:
+            img = Image.open(uploaded).convert("RGB").resize((224, 224))
+            st.image(img, caption="Gambar yang diunggah", width=300)
+            arr = np.array(img) / 255.0
+            arr = np.expand_dims(arr, axis=0)
+            preds = model.predict(arr)[0]
+            hasil = {CLASS_NAMES[i]: float(preds[i]) for i in range(len(CLASS_NAMES))}
+            teratas = max(hasil, key=hasil.get)
+            confidence = hasil[teratas]
 
-        st.subheader("Hasil Prediksi")
-        for nama, nilai in sorted(hasil.items(), key=lambda x: -x[1]):
-            st.progress(nilai, text=f"{nama}: {nilai*100:.1f}%")
+            st.subheader("Hasil Prediksi")
+            for nama, nilai in sorted(hasil.items(), key=lambda x: -x[1]):
+                st.progress(nilai, text=f"{nama}: {nilai*100:.1f}%")
 
-        if confidence < 0.70:
-            st.warning("Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. Kemungkinan ini adalah motif batik lain atau bukan gambar batik.")
-        else:
-            st.success(f"**Motif terdeteksi: {teratas}** (confidence {confidence*100:.1f}%)")
-            st.write(DESKRIPSI[teratas])
-
+            if confidence < 0.70:
+                st.warning("Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. Kemungkinan ini adalah motif batik lain atau bukan gambar batik.")
+            else:
+                st.success(f"**Motif terdeteksi: {teratas}** (confidence {confidence*100:.1f}%)")
+                st.write(DESKRIPSI[teratas])
+        except Exception as e:
+            st.error(f"Gagal memproses gambar: {e}")
 with tab4:
     st.title("Analisis Pemakaian Motif Batik Indonesia")
     st.write("Data simulasi frekuensi pemakaian motif batik berdasarkan kategori acara.")
