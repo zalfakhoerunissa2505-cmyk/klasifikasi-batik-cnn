@@ -149,7 +149,7 @@ with tab4:
     df_long = df_long.rename(columns={'index': 'Kategori Acara'})
 
     chart = alt.Chart(df_long).mark_bar().encode(
-        x=alt.X('Kategori Acara:N', title='Jenis Batik'),
+        x=alt.X('Kategori Acara:N', title='Jenis Pemakaian'),
         y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
         color='Motif:N'
     )
