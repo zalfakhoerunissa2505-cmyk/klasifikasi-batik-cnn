@@ -150,29 +150,16 @@ with tab4:
         ],
     )
 
-    fig, ax = plt.subplots(figsize=(10, 5))
-    kategori = df_pemakaian.index.tolist()
+    import altair as alt
 
-    if mode == 'Batang Bertumpuk (Stacked)':
-        bottom = np.zeros(len(df_pemakaian))
-        for motif in df_pemakaian.columns:
-            ax.bar(kategori, df_pemakaian[motif], bottom=bottom, label=motif)
-            bottom += df_pemakaian[motif].values
-    elif mode == 'Batang Berdampingan (Grouped)':
-        x = np.arange(len(kategori))
-        lebar = 0.2
-        for i, motif in enumerate(df_pemakaian.columns):
-            ax.bar(x + i*lebar, df_pemakaian[motif], width=lebar, label=motif)
-        ax.set_xticks(x + lebar*1.5)
-        ax.set_xticklabels(kategori, rotation=15)
-    else:
-        df_pemakaian.plot(kind='area', ax=ax, alpha=0.5)
+df_long = df_pemakaian.reset_index().melt(id_vars='index', var_name='Motif', value_name='Jumlah')
+df_long = df_long.rename(columns={'index': 'Kategori Acara'})
 
-    ax.set_xlabel("Jenis Batik")
-    ax.set_ylabel("Jumlah Pemakaian")
-    ax.set_title("Analisis Pemakaian Motif Batik Indonesia")
-    ax.legend()
-    st.pyplot(fig)
-
+chart = alt.Chart(df_long).mark_bar().encode(
+    x=alt.X('Kategori Acara:N', title='Jenis Batik'),
+    y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
+    color='Motif:N'
+)
+st.altair_chart(chart, use_container_width=True)
     with st.expander('Lihat Rincian Angka Pemakaian'):
         st.dataframe(df_pemakaian, use_container_width=True)
