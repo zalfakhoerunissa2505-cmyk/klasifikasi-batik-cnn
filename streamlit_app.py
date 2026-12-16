@@ -388,5 +388,3 @@ elif menu == "Tips Mengenali":
             <div class="value">{isi}</div>
         </div>
         """, unsafe_allow_html=True)
-
-    st.info("Gunakan gambar close-up agar ciri visual motif terlihat jelas.")
