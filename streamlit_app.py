@@ -54,9 +54,9 @@ elif menu == "Identitas":
                 border: 2px solid #1E90FF; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
         <h1 style="color:#0B3D91; margin-bottom: 4px;">👋 Halo, saya Zalfa!</h1>
         <p style="color:#1E90FF; font-size:18px; margin-top:0;">
-            Mahasiswa Fisika yang sedang belajar Algoritma dan Pemrograman 🧪💻
+            Mahasiswa Fisika yang sedang belajar Algoritma dan Pemrograman 
         </p>
-        <hr style="border: 1px solid #1E90FF;">
+        
         <ul style="color:#1a1a1a; font-size:16px; line-height:1.8;">
             <li>🎓 <b>Nama:</b> Zalfa Khoerunissa</li>
             <li>🆔 <b>NIM:</b> 2603101</li>
