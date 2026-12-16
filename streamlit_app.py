@@ -9,26 +9,35 @@ import os
 import base64
 from io import BytesIO
 
-st.set_page_config(page_title="Klasifikasi Motif Batik", layout="wide")
+st.set_page_config(
+    page_title="Klasifikasi Motif Batik",
+    layout="wide",
+    initial_sidebar_state="collapsed"
+)
 
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
 
-html, body, [class*="css"] {
-    font-family: 'Poppins', sans-serif;
+:root {
+    color-scheme: light !important;
+}
+html, body, [class*="css"], .stApp, .main, .block-container {
+    background-color: #FDF8F0 !important;
     color: #2B1B0E !important;
+    font-family: 'Poppins', sans-serif !important;
+    color-scheme: light !important;
 }
 h1, h2, h3 {
     font-family: 'Playfair Display', serif !important;
     color: #3E2415 !important;
-    font-weight: 700;
+    font-weight: 700 !important;
 }
-p, li, span, label, div {
-    color: #2B1B0E;
+p, li, span, label, div, .stMarkdown, .stText {
+    color: #2B1B0E !important;
 }
 .stApp {
-    background-color: #FDF8F0;
+    background-color: #FDF8F0 !important;
     background-image:
         repeating-linear-gradient(
             45deg,
@@ -37,7 +46,7 @@ p, li, span, label, div {
             transparent 2px,
             transparent 12px
         ),
-        linear-gradient(135deg, #FDF8F0 0%, #F5EBDC 100%);
+        linear-gradient(135deg, #FDF8F0 0%, #F5EBDC 100%) !important;
 }
 hr {
     border: 1px solid #D9C7A8 !important;
@@ -47,7 +56,7 @@ hr {
     padding: 2.5rem 2rem 2rem 2rem !important;
 }
 
-/* Navigasi tombol lebih menonjol */
+/* Navigasi tombol */
 div[role="radiogroup"] {
     flex-direction: row !important;
     justify-content: center !important;
@@ -85,27 +94,39 @@ div[role="radiogroup"] label > div:first-child {
     display: none !important;
 }
 
+/* Paksa input, select, expander, tabel tetap terang */
+input, textarea, select, .stSelectbox, .stMultiSelect, .stFileUploader,
+.stExpander, .stDataFrame, .stTable {
+    background-color: #FFFDF8 !important;
+    color: #2B1B0E !important;
+    border-color: #D9C7A8 !important;
+}
+.stExpander summary {
+    color: #3E2415 !important;
+    font-weight: 600 !important;
+}
+
 .card {
-    background: #FFFDF8;
-    border: 1px solid #E3D4B8;
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(90,62,43,0.06);
+    background: #FFFDF8 !important;
+    border: 1px solid #E3D4B8 !important;
+    border-radius: 8px !important;
+    padding: 16px 20px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 1px 3px rgba(90,62,43,0.06) !important;
 }
 .label {
-    color: #6B4A2E;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 2px;
-    font-weight: 600;
+    color: #6B4A2E !important;
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    margin-bottom: 2px !important;
+    font-weight: 600 !important;
 }
 .value {
-    color: #2B1B0E;
-    font-size: 16px;
-    font-weight: 500;
-    margin-bottom: 12px;
+    color: #2B1B0E !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    margin-bottom: 12px !important;
 }
 </style>
 """, unsafe_allow_html=True)
