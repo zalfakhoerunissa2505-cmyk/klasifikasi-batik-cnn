@@ -46,11 +46,17 @@ menu = st.sidebar.radio("Menu", ["Selamat Datang", "Identitas", "Klasifikasi Bat
 
 if menu == "Selamat Datang":
     st.title("Klasifikasi Motif Batik CNN")
-    st.write(
-        "Selamat datang di aplikasi klasifikasi motif batik berbasis CNN. "
-        "Aplikasi ini dapat mengenali 4 motif batik: Kawung, Mega Mendung, Parang, dan Truntum."
-    )
-    st.write("Silakan pilih menu di sidebar untuk mulai menggunakan aplikasi.")
+    st.write("Aplikasi ini digunakan untuk mengetahui suatu gambar batik termasuk ke dalam motif Kawung, Mega Mendung, Parang, atau Truntum.")
+    st.divider()
+    st.markdown("""
+    **Fungsi aplikasi:**
+    - Mengenali motif batik dari gambar yang diunggah.
+    - Menampilkan tingkat keyakinan model terhadap hasil prediksi.
+    - Memberi keterangan singkat tentang motif yang terdeteksi.
+    - Menampilkan data pemakaian motif batik berdasarkan kategori acara.
+    """)
+    st.divider()
+    st.write("Pilih menu **Klasifikasi Batik** di sidebar untuk mencoba prediksi, atau menu **Sebaran Motif** untuk melihat grafik pemakaian.")
 
 elif menu == "Identitas":
     st.title("Identitas")
