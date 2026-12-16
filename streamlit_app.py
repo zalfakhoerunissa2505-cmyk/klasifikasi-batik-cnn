@@ -81,7 +81,17 @@ with tab3:
     if uploaded:
         try:
             img = Image.open(uploaded).convert("RGB").resize((224, 224))
-            st.image(img, caption="Gambar yang diunggah")
+            
+            import base64
+            from io import BytesIO
+            buf = BytesIO()
+            img.save(buf, format="JPEG")
+            b64 = base64.b64encode(buf.getvalue()).decode()
+            st.markdown(
+                f'<img src="data:image/jpeg;base64,{b64}" width="300" />',
+                unsafe_allow_html=True
+            )
+            
             arr = np.array(img) / 255.0
             arr = np.expand_dims(arr, axis=0)
             preds = model.predict(arr)[0]
