@@ -1,5 +1,7 @@
-tensorflow-cpu==2.10.0
+pip>=23.0.1
+tensorflow-cpu>=2.15.0
 numpy<2
-gradio
+streamlit
 pillow
 matplotlib
+gdown
