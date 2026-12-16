@@ -13,15 +13,37 @@ st.set_page_config(page_title="Klasifikasi Motif Batik", layout="wide")
 
 st.markdown("""
 <style>
-.stApp { background: #F7F9FC; }
-h1, h2, h3 { color: #1F3A5F !important; font-weight: 600; }
-hr { border: 1px solid #D9E2EC !important; }
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Poppins', sans-serif;
+}
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif !important;
+    color: #5A3E2B !important;
+    font-weight: 700;
+}
+.stApp {
+    background-color: #FDF8F0;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(201,166,107,0.05) 0px,
+            rgba(201,166,107,0.05) 2px,
+            transparent 2px,
+            transparent 12px
+        ),
+        linear-gradient(135deg, #FDF8F0 0%, #F5EBDC 100%);
+}
+hr {
+    border: 1px solid #D9C7A8 !important;
+}
 .block-container {
-    max-width: 1100px !important;
+    max-width: 1200px !important;
     padding: 2.5rem 2rem 2rem 2rem !important;
 }
 
-/* Navigasi tombol kotak */
+/* Navigasi tombol kotak warna sogan */
 div[role="radiogroup"] {
     flex-direction: row !important;
     justify-content: center !important;
@@ -31,44 +53,44 @@ div[role="radiogroup"] {
     margin-bottom: 24px !important;
 }
 div[role="radiogroup"] label {
-    background: #E8EEF7 !important;
-    border: 1px solid #D9E2EC !important;
+    background: #F5EBDC !important;
+    border: 1px solid #D9C7A8 !important;
     border-radius: 8px !important;
     padding: 10px 18px !important;
-    color: #1F3A5F !important;
+    color: #5A3E2B !important;
     font-weight: 500 !important;
     cursor: pointer !important;
     transition: all 0.15s ease !important;
 }
 div[role="radiogroup"] label:hover {
-    background: #D6E2F0 !important;
+    background: #EADBC4 !important;
 }
 div[role="radiogroup"] label[data-checked="true"] {
-    background: #1F3A5F !important;
-    color: white !important;
-    border-color: #1F3A5F !important;
+    background: #8B5E3C !important;
+    color: #FFF8EC !important;
+    border-color: #8B5E3C !important;
 }
 div[role="radiogroup"] label > div:first-child {
     display: none !important;
 }
 
 .card {
-    background: white;
-    border: 1px solid #D9E2EC;
+    background: #FFFDF8;
+    border: 1px solid #E3D4B8;
     border-radius: 8px;
     padding: 16px 20px;
     margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    box-shadow: 0 1px 3px rgba(90,62,43,0.06);
 }
 .label {
-    color: #5A6B85;
+    color: #8B6F4E;
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 2px;
 }
 .value {
-    color: #1F3A5F;
+    color: #3E2C1C;
     font-size: 16px;
     font-weight: 500;
     margin-bottom: 12px;
@@ -76,15 +98,17 @@ div[role="radiogroup"] label > div:first-child {
 </style>
 """, unsafe_allow_html=True)
 
-# Header
+# Header bernuansa batik
 st.markdown("""
 <div style="display:flex; align-items:center; justify-content:space-between;
-            border-bottom:1px solid #D9E2EC; padding-bottom:12px; margin-bottom:8px;">
+            background:#F5EBDC; padding:16px 24px; border-radius:10px;
+            border:1px solid #E3D4B8; margin-bottom:16px;">
     <div>
-        <div style="font-size:22px; font-weight:700; color:#1F3A5F;">Klasifikasi Motif Batik</div>
-        <div style="font-size:13px; color:#5A6B85;">Universitas Pendidikan Indonesia</div>
+        <div style="font-family:'Playfair Display',serif; font-size:24px;
+                    font-weight:700; color:#5A3E2B;">Klasifikasi Motif Batik</div>
+        <div style="font-size:13px; color:#8B6F4E;">Universitas Pendidikan Indonesia</div>
     </div>
-    <div style="font-size:13px; color:#5A6B85;">Algoritma dan Pemrograman</div>
+    <div style="font-size:13px; color:#8B6F4E;">Algoritma dan Pemrograman</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -171,7 +195,7 @@ elif menu == "Identitas":
     with col1:
         st.markdown("""
         <div class="card">
-            <h3 style="color:#1F3A5F;">Profil Pembuat</h3>
+            <h3 style="color:#5A3E2B;">Profil Pembuat</h3>
             <div class="label">Nama</div><div class="value">Zalfa Khoerunissa</div>
             <div class="label">NIM</div><div class="value">2603101</div>
             <div class="label">Kelas</div><div class="value">Fisika-1A</div>
@@ -185,14 +209,13 @@ elif menu == "Identitas":
     with col2:
         st.markdown("""
         <div class="card">
-            <h3 style="color:#1F3A5F;">Spesifikasi Model</h3>
+            <h3 style="color:#5A3E2B;">Spesifikasi Model</h3>
             <div class="label">Arsitektur</div>
             <div class="value">CNN — 3 blok Conv2D + MaxPooling, Dense 128, Dense 4</div>
             <div class="label">Input</div><div class="value">Citra 224 × 224 piksel, RGB</div>
             <div class="label">Jumlah Kelas</div><div class="value">4 motif</div>
             <div class="label">Data Latih</div><div class="value">1.440 gambar</div>
             <div class="label">Data Validasi</div><div class="value">359 gambar</div>
-            <div class="label">Akurasi Validasi</div><div class="value">71,87%</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -207,7 +230,7 @@ elif menu == "Klasifikasi Batik":
             b64 = base64.b64encode(buf.getvalue()).decode()
             st.markdown(
                 f'<img src="data:image/jpeg;base64,{b64}" width="280" '
-                f'style="border-radius:8px; border:1px solid #D9E2EC;" />',
+                f'style="border-radius:8px; border:1px solid #D9C7A8;" />',
                 unsafe_allow_html=True
             )
             arr = np.array(img) / 255.0
@@ -225,24 +248,23 @@ elif menu == "Klasifikasi Batik":
             else:
                 st.subheader("Hasil Prediksi")
                 st.success(f"**Motif terdeteksi: {teratas}**")
-                st.write(f"Confidence: {confidence*100:.1f}%")
 
                 df_prob = pd.DataFrame({
                     "Motif": list(hasil.keys()),
-                    "Probabilitas (%)": [v * 100 for v in hasil.values()]
+                    "Skor": [v for v in hasil.values()]
                 })
                 chart_prob = alt.Chart(df_prob).mark_bar().encode(
                     x=alt.X("Motif:N", title="Motif"),
-                    y=alt.Y("Probabilitas (%):Q", title="Probabilitas (%)"),
+                    y=alt.Y("Skor:Q", title="Skor Probabilitas"),
                     color=alt.Color("Motif:N", legend=None),
-                    tooltip=["Motif", "Probabilitas (%)"]
+                    tooltip=["Motif", alt.Tooltip("Skor:Q", format=".2f")]
                 )
                 st.altair_chart(chart_prob, use_container_width=True)
 
                 info = DESKRIPSI[teratas]
                 st.markdown(f"""
                 <div class="card">
-                    <h3 style="color:#1F3A5F; margin-top:0;">Tentang Motif {teratas}</h3>
+                    <h3 style="color:#5A3E2B; margin-top:0;">Tentang Motif {teratas}</h3>
                     <div class="label">Asal Daerah</div><div class="value">{info['asal']}</div>
                     <div class="label">Ciri Visual</div><div class="value">{info['ciri']}</div>
                     <div class="label">Makna Filosofi</div><div class="value">{info['makna']}</div>
