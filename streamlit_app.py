@@ -48,25 +48,15 @@ if menu == "Selamat Datang":
 
 elif menu == "Identitas":
     st.title("Identitas")
+    st.divider()
     st.markdown("""
-    <div style="background: linear-gradient(135deg, #EAF3FF, #FFFFFF);
-                padding: 24px; border-radius: 16px;
-                border: 2px solid #1E90FF; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-        <h1 style="color:#0B3D91; margin-bottom: 4px;">👋 Halo, saya Zalfa!</h1>
-        <p style="color:#1E90FF; font-size:18px; margin-top:0;">
-            Mahasiswa Fisika yang sedang belajar Algoritma dan Pemrograman 
-        </p>
-        <hr style="border: 1px solid #1E90FF;">
-        <ul style="color:#1a1a1a; font-size:16px; line-height:1.8;">
-            <li>🎓 <b>Nama:</b> Zalfa Khoerunissa</li>
-            <li>🆔 <b>NIM:</b> 2603101</li>
-            <li>🏫 <b>Kelas:</b> Fisika-1A</li>
-            <li>📚 <b>Mata Kuliah:</b> Algoritma dan Pemrograman</li>
-            <li>👩‍🏫 <b>Dosen Pengampu:</b> Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc</li>
-            <li>🏛️ <b>Universitas:</b> Universitas Pendidikan Indonesia</li>
-        </ul>
-    </div>
-    """, unsafe_allow_html=True)
+    - **Nama:** Zalfa Khoerunissa
+    - **NIM:** 2603101
+    - **Kelas:** Fisika-1A
+    - **Mata Kuliah:** Algoritma dan Pemrograman
+    - **Dosen Pengampu:** Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc
+    - **Universitas:** Universitas Pendidikan Indonesia
+    """)
     
 
 elif menu == "Klasifikasi Batik":
