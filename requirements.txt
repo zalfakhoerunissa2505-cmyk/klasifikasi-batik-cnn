@@ -4,5 +4,5 @@ numpy<2
 streamlit
 pillow
 pandas
-matplotlib
 altair
+matplotlib
