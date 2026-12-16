@@ -8,7 +8,14 @@ import os
 import pandas as pd
 
 st.set_page_config(page_title="Klasifikasi Motif Batik CNN", layout="wide")
-
+st.markdown("""
+<style>
+h1 { color: #0B3D91 !important; }
+h2 { color: #1E90FF !important; }
+h3 { color: #4169E1 !important; }
+p, li, label { color: #1a1a1a !important; }
+</style>
+""", unsafe_allow_html=True)
 MODEL_PATH = "batik_cnn_model.h5"
 MODEL_URL = "https://github.com/zalfakhoerunissa2505-cmyk/klasifikasi-batik-cnn/releases/download/MODEL-CNN-BATIK/batik_cnn_model.h5"
 
