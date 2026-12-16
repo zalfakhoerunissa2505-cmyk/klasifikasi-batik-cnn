@@ -42,9 +42,8 @@ DESKRIPSI = {
     'Truntum': "Motif Truntum berbentuk bintang kecil yang tersebar di atas kain. Melambangkan cinta yang tumbuh kembali dan kesetiaan."
 }
 
-menu = st.sidebar.radio("Menu", ["Selamat Datang", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
-
-if menu == "Selamat Datang":
+tab1, tab2, tab3, tab4 = st.tabs(["Selamat Datang", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
+with tab1:  
     st.title("Klasifikasi Motif Batik CNN")
     st.write("Aplikasi ini digunakan untuk mengetahui suatu gambar batik termasuk ke dalam motif Kawung, Mega Mendung, Parang, atau Truntum.")
     st.divider()
@@ -58,7 +57,7 @@ if menu == "Selamat Datang":
     st.divider()
     st.write("Pilih menu **Klasifikasi Batik** di sidebar untuk mencoba prediksi, atau menu **Sebaran Motif** untuk melihat grafik pemakaian.")
 
-elif menu == "Identitas":
+with tab2:
     st.title("Identitas")
     st.divider()
     st.markdown("""
@@ -71,7 +70,7 @@ elif menu == "Identitas":
     """)
     
 
-elif menu == "Klasifikasi Batik":
+with tab3:
     st.title("Klasifikasi Batik")
     uploaded = st.file_uploader("Unggah gambar batik", type=["jpg", "jpeg", "png"])
     if uploaded:
@@ -94,7 +93,7 @@ elif menu == "Klasifikasi Batik":
             st.success(f"**Motif terdeteksi: {teratas}** (confidence {confidence*100:.1f}%)")
             st.write(DESKRIPSI[teratas])
 
-elif menu == "Sebaran Motif":
+with tab4:
     st.title("Analisis Pemakaian Motif Batik Indonesia")
     st.write("Data simulasi frekuensi pemakaian motif batik berdasarkan kategori acara.")
 
