@@ -50,8 +50,8 @@ elif menu == "Identitas":
     - **Universitas:** Universitas Pendidikan Indonesia
     """)
 
-elif menu == "Coba CNN":
-    st.title("Coba CNN")
+elif menu == "Klasifikasi Batik":
+    st.title("Klasifikasi Batik")
     uploaded = st.file_uploader("Unggah gambar batik", type=["jpg", "jpeg", "png"])
     if uploaded:
         img = Image.open(uploaded).convert("RGB").resize((224, 224))
