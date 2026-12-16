@@ -9,17 +9,12 @@ import pandas as pd
 st.markdown("""
 <style>
 .stApp {
-    background: linear-gradient(135deg, #EAF3FF 0%, #F5F9FF 50%, #FFFFFF 100%);
+    background: linear-gradient(135deg, #FFE6F0 0%, #FFF5FA 50%, #FFFFFF 100%);
 }
-</style>
-""", unsafe_allow_html=True)
-st.set_page_config(page_title="Klasifikasi Motif Batik CNN", layout="wide")
-st.markdown("""
-<style>
-h1 { color: #0B3D91 !important; }
-h2 { color: #1E90FF !important; }
-h3 { color: #4169E1 !important; }
-p, li, label { color: #1a1a1a !important; }
+h1 { color: #C2185B !important; }
+h2 { color: #E91E63 !important; }
+h3 { color: #D81B60 !important; }
+hr { border: 1px solid #FFB6C1 !important; }
 </style>
 """, unsafe_allow_html=True)
 MODEL_PATH = "batik_cnn_model.h5"
