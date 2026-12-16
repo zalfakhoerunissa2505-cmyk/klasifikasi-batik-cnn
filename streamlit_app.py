@@ -1,28 +1,58 @@
 import streamlit as st
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
+import pandas as pd
+import altair as alt
 from tensorflow.keras.models import load_model
-from tensorflow.keras.preprocessing import image
 from PIL import Image
 import urllib.request
 import os
-import pandas as pd
+import time
+import base64
+from io import BytesIO
+
+st.set_page_config(page_title="Klasifikasi Motif Batik", layout="wide")
 
 st.markdown("""
 <style>
-.stApp {
-    background: linear-gradient(135deg, #FFE6F0 0%, #FFF5FA 50%, #FFFFFF 100%);
-}
-h1 { color: #C2185B !important; }
-h2 { color: #E91E63 !important; }
-h3 { color: #D81B60 !important; }
-hr { border: 1px solid #FFB6C1 !important; }
+.stApp { background: #F7F9FC; }
+h1, h2, h3 { color: #1F3A5F !important; font-weight: 600; }
+hr { border: 1px solid #D9E2EC !important; }
 .block-container {
     max-width: 1100px !important;
-    padding-left: 2rem !important;
-    padding-right: 2rem !important;
+    padding: 2rem 2rem !important;
+}
+.stTabs [data-baseweb="tab-list"] { gap: 8px; }
+.stTabs [data-baseweb="tab"] {
+    background: #E8EEF7;
+    border-radius: 6px;
+    padding: 8px 16px;
+    color: #1F3A5F !important;
+    font-weight: 500;
+}
+.stTabs [aria-selected="true"] {
+    background: #1F3A5F !important;
+    color: white !important;
+}
+.card {
+    background: white;
+    border: 1px solid #D9E2EC;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.label {
+    color: #5A6B85;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+.value {
+    color: #1F3A5F;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 12px;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -40,40 +70,89 @@ def load_my_model():
 model = load_my_model()
 
 CLASS_NAMES = ['Kawung', 'Mega_Mendung', 'Parang', 'Truntum']
+
 DESKRIPSI = {
-    'Kawung': "Motif Kawung berbentuk seperti buah kawung (kelapa) atau lonjong yang tersusun rapi. Melambangkan kesempurnaan, kesucian, dan umur panjang.",
-    'Mega_Mendung': "Motif Mega Mendung berasal dari Cirebon. Bentuknya menyerupai awan bergelombang dengan gradasi warna biru. Melambangkan kesabaran dan ketenangan.",
-    'Parang': "Motif Parang berbentuk garis miring menyerupai ombak atau bilah keris. Melambangkan kekuatan, keteguhan, dan semangat juang.",
-    'Truntum': "Motif Truntum berbentuk bintang kecil yang tersebar di atas kain. Melambangkan cinta yang tumbuh kembali dan kesetiaan."
+    'Kawung': {
+        'asal': "Jawa Tengah, Yogyakarta, Surakarta",
+        'ciri': "Bentuk lonjong seperti buah kawung (kelapa) tersusun rapi",
+        'makna': "Kesempurnaan, kesucian, dan umur panjang"
+    },
+    'Mega_Mendung': {
+        'asal': "Cirebon, Jawa Barat",
+        'ciri': "Awan bergelombang dengan gradasi warna biru",
+        'makna': "Kesabaran, ketenangan, dan kemampuan mengendalikan emosi"
+    },
+    'Parang': {
+        'asal': "Yogyakarta, Surakarta",
+        'ciri': "Garis miring menyerupai ombak atau bilah keris",
+        'makna': "Kekuatan, keteguhan, dan semangat juang"
+    },
+    'Truntum': {
+        'asal': "Kasunanan Surakarta, Jawa Tengah",
+        'ciri': "Bintang kecil tersebar di atas kain",
+        'makna': "Cinta yang tumbuh kembali dan kesetiaan"
+    }
 }
 
-tab1, tab2, tab3, tab4 = st.tabs(["Selamat Datang", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
+SEBARAN = {
+    'Kerja & Kantor': {'Kawung': 1450, 'Mega Mendung': 890, 'Parang': 610, 'Truntum': 340},
+    'Seragam Instansi': {'Kawung': 950, 'Mega Mendung': 640, 'Parang': 420, 'Truntum': 250},
+    'Acara Resmi': {'Kawung': 720, 'Mega Mendung': 530, 'Parang': 1480, 'Truntum': 860},
+    'Kasual & Harian': {'Kawung': 410, 'Mega Mendung': 1850, 'Parang': 210, 'Truntum': 190},
+    'Pernikahan & Adat': {'Kawung': 320, 'Mega Mendung': 280, 'Parang': 1390, 'Truntum': 1720},
+}
+
+tab1, tab2, tab3, tab4 = st.tabs(["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
 
 with tab1:
-    st.title("Klasifikasi Motif Batik CNN")
-    st.write("Aplikasi ini digunakan untuk mengetahui suatu gambar batik termasuk ke dalam motif Kawung, Mega Mendung, Parang, atau Truntum.")
+    st.title("Klasifikasi Motif Batik dengan CNN")
+    st.write(
+        "Aplikasi ini mengenali empat motif batik Indonesia menggunakan model "
+        "Convolutional Neural Network (CNN). Unggah gambar batik untuk melihat "
+        "hasil klasifikasi beserta keterangan motifnya."
+    )
     st.divider()
+    st.subheader("Motif yang Didukung")
     st.markdown("""
-    **Fungsi aplikasi:**
-    - Mengenali motif batik dari gambar yang diunggah.
-    - Menampilkan tingkat keyakinan model terhadap hasil prediksi.
-    - Memberi keterangan singkat tentang motif yang terdeteksi.
-    - Menampilkan data pemakaian motif batik berdasarkan kategori acara.
+    - **Kawung** — Jawa Tengah, Yogyakarta, Surakarta
+    - **Mega Mendung** — Cirebon, Jawa Barat
+    - **Parang** — Yogyakarta, Surakarta
+    - **Truntum** — Kasunanan Surakarta
     """)
     st.divider()
-    st.write("Pilih menu **Klasifikasi Batik** untuk mencoba prediksi, atau menu **Sebaran Motif** untuk melihat grafik pemakaian.")
+    st.info("Buka tab **Klasifikasi Batik** untuk mengunggah gambar dan melihat hasil prediksi.")
 
 with tab2:
     st.title("Identitas")
     st.divider()
-    st.markdown("""
-    - **Nama:** Zalfa Khoerunissa
-    - **NIM:** 2603101
-    - **Kelas:** Fisika-1A
-    - **Mata Kuliah:** Algoritma dan Pemrograman
-    - **Dosen Pengampu:** Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc
-    - **Universitas:** Universitas Pendidikan Indonesia
-    """)
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown("""
+        <div class="card">
+            <h3 style="color:#1F3A5F;">Profil Pembuat</h3>
+            <div class="label">Nama</div><div class="value">Zalfa Khoerunissa</div>
+            <div class="label">NIM</div><div class="value">2603101</div>
+            <div class="label">Kelas</div><div class="value">Fisika-1A</div>
+            <div class="label">Mata Kuliah</div><div class="value">Algoritma dan Pemrograman</div>
+            <div class="label">Dosen Pengampu</div>
+            <div class="value">Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc</div>
+            <div class="label">Universitas</div>
+            <div class="value">Universitas Pendidikan Indonesia</div>
+        </div>
+        """, unsafe_allow_html=True)
+    with col2:
+        st.markdown("""
+        <div class="card">
+            <h3 style="color:#1F3A5F;">Spesifikasi Model</h3>
+            <div class="label">Arsitektur</div>
+            <div class="value">CNN — 3 blok Conv2D + MaxPooling, Dense 128, Dense 4</div>
+            <div class="label">Input</div><div class="value">Citra 224 × 224 piksel, RGB</div>
+            <div class="label">Jumlah Kelas</div><div class="value">4 motif</div>
+            <div class="label">Data Latih</div><div class="value">1.440 gambar</div>
+            <div class="label">Data Validasi</div><div class="value">359 gambar</div>
+            <div class="label">Akurasi Validasi</div><div class="value">71,87%</div>
+        </div>
+        """, unsafe_allow_html=True)
 
 with tab3:
     st.title("Klasifikasi Batik")
@@ -81,113 +160,86 @@ with tab3:
     if uploaded:
         try:
             img = Image.open(uploaded).convert("RGB").resize((224, 224))
-            
-            import base64
-            from io import BytesIO
             buf = BytesIO()
             img.save(buf, format="JPEG")
             b64 = base64.b64encode(buf.getvalue()).decode()
             st.markdown(
-                f'<img src="data:image/jpeg;base64,{b64}" width="300" />',
+                f'<img src="data:image/jpeg;base64,{b64}" width="280" '
+                f'style="border-radius:8px; border:1px solid #D9E2EC;" />',
                 unsafe_allow_html=True
             )
-            
             arr = np.array(img) / 255.0
             arr = np.expand_dims(arr, axis=0)
+            mulai = time.time()
             preds = model.predict(arr)[0]
+            selesai = time.time()
             hasil = {CLASS_NAMES[i]: float(preds[i]) for i in range(len(CLASS_NAMES))}
             teratas = max(hasil, key=hasil.get)
             confidence = hasil[teratas]
-
             st.subheader("Hasil Prediksi")
-            for nama, nilai in sorted(hasil.items(), key=lambda x: -x[1]):
-                st.progress(nilai, text=f"{nama}: {nilai*100:.1f}%")
-
+            st.success(f"**Motif terdeteksi: {teratas}** — confidence {confidence*100:.1f}%")
+            st.caption(f"Waktu prediksi: {selesai - mulai:.2f} detik")
+            df_prob = pd.DataFrame({
+                "Motif": list(hasil.keys()),
+                "Probabilitas (%)": [v * 100 for v in hasil.values()]
+            })
+            chart_prob = alt.Chart(df_prob).mark_bar().encode(
+                x=alt.X("Motif:N", title="Motif"),
+                y=alt.Y("Probabilitas (%):Q", title="Probabilitas (%)"),
+                color=alt.Color("Motif:N", legend=None),
+                tooltip=["Motif", "Probabilitas (%)"]
+            )
+            st.altair_chart(chart_prob, use_container_width=True)
+            info = DESKRIPSI[teratas]
+            st.markdown(f"""
+            <div class="card">
+                <h3 style="color:#1F3A5F; margin-top:0;">Tentang Motif {teratas}</h3>
+                <div class="label">Asal Daerah</div><div class="value">{info['asal']}</div>
+                <div class="label">Ciri Visual</div><div class="value">{info['ciri']}</div>
+                <div class="label">Makna Filosofi</div><div class="value">{info['makna']}</div>
+            </div>
+            """, unsafe_allow_html=True)
             if confidence < 0.70:
-                st.warning("Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. Kemungkinan ini adalah motif batik lain atau bukan gambar batik.")
-            else:
-                st.success(f"**Motif terdeteksi: {teratas}** (confidence {confidence*100:.1f}%)")
-                st.write(DESKRIPSI[teratas])
+                st.warning(
+                    "Motif tidak dikenali sebagai batik Kawung/Mega Mendung/Parang/Truntum. "
+                    "Kemungkinan ini adalah motif batik lain atau bukan gambar batik."
+                )
         except Exception as e:
             st.error(f"Gagal memproses gambar: {e}")
+
 with tab4:
-    st.title("Analisis Pemakaian Motif Batik Indonesia")
+    st.title("Sebaran Pemakaian Motif Batik")
     st.write("Data simulasi frekuensi pemakaian motif batik berdasarkan kategori acara.")
-
-    kawung = {
-        'Kerja & Kantor': 1450,
-        'Seragam Instansi': 950,
-        'Acara Resmi': 720,
-        'Kasual & Harian': 410,
-        'Pernikahan & Adat': 320,
-    }
-
-    mega_mendung = {
-        'Kerja & Kantor': 890,
-        'Seragam Instansi': 640,
-        'Acara Resmi': 530,
-        'Kasual & Harian': 1850,
-        'Pernikahan & Adat': 280,
-    }
-
-    parang = {
-        'Kerja & Kantor': 610,
-        'Seragam Instansi': 420,
-        'Acara Resmi': 1480,
-        'Kasual & Harian': 210,
-        'Pernikahan & Adat': 1390,
-    }
-
-    truntum = {
-        'Kerja & Kantor': 340,
-        'Seragam Instansi': 250,
-        'Acara Resmi': 860,
-        'Kasual & Harian': 190,
-        'Pernikahan & Adat': 1720,
-    }
-
-    df_pemakaian = pd.DataFrame({
-        'Kawung': kawung,
-        'Mega Mendung': mega_mendung,
-        'Parang': parang,
-        'Truntum': truntum,
-    })
-
-    mode = st.radio(
-        'Pilih Mode Tampilan Grafik:',
-        [
-            'Batang Bertumpuk (Stacked)',
-            'Batang Berdampingan (Grouped)',
-            'Grafik Area (Tren)',
-        ],
+    df = pd.DataFrame(SEBARAN).T
+    df.index.name = "Kategori Acara"
+    df_long = df.reset_index().melt(
+        id_vars="Kategori Acara", var_name="Motif", value_name="Jumlah"
     )
-
-    import altair as alt
-
-    df_long = df_pemakaian.reset_index().melt(id_vars='index', var_name='Motif', value_name='Jumlah')
-    df_long = df_long.rename(columns={'index': 'Kategori Acara'})
-
-    if mode == 'Batang Bertumpuk (Stacked)':
-        chart = alt.Chart(df_long).mark_bar().encode(
-            x=alt.X('Kategori Acara:N', title='Jenis Batik'),
-            y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
-            color='Motif:N'
+    kategori_pilihan = st.multiselect(
+        "Filter Kategori Acara:",
+        options=df.index.tolist(),
+        default=df.index.tolist()
+    )
+    if kategori_pilihan:
+        df_filter = df_long[df_long["Kategori Acara"].isin(kategori_pilihan)]
+        mode = st.radio(
+            "Pilih Mode Tampilan Grafik:",
+            ["Batang Bertumpuk (Stacked)", "Batang Berdampingan (Grouped)", "Grafik Area (Tren)"]
         )
-    elif mode == 'Batang Berdampingan (Grouped)':
-        chart = alt.Chart(df_long).mark_bar().encode(
-            x=alt.X('Kategori Acara:N', title='Jenis Batik'),
-            y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
-            color='Motif:N',
-            xOffset='Motif:N'
+        base = alt.Chart(df_filter).encode(
+            x=alt.X("Kategori Acara:N", title="Kategori Acara"),
+            y=alt.Y("Jumlah:Q", title="Jumlah Pemakaian"),
+            color=alt.Color("Motif:N", title="Jenis Batik"),
+            tooltip=["Kategori Acara", "Motif", "Jumlah"]
         )
+        if mode == "Batang Bertumpuk (Stacked)":
+            chart = base.mark_bar()
+        elif mode == "Batang Berdampingan (Grouped)":
+            chart = base.mark_bar().encode(xOffset="Motif:N")
+        else:
+            chart = base.mark_area()
+        st.altair_chart(chart, use_container_width=True)
+        with st.expander("Lihat Rincian Angka Pemakaian"):
+            st.dataframe(df_filter, use_container_width=True)
     else:
-        chart = alt.Chart(df_long).mark_area().encode(
-            x=alt.X('Kategori Acara:N', title='Jenis Batik'),
-            y=alt.Y('Jumlah:Q', title='Jumlah Pemakaian'),
-            color='Motif:N'
-        )
-
-    st.altair_chart(chart, use_container_width=True)
-
-    with st.expander('Lihat Rincian Angka Pemakaian'):
-        st.dataframe(df_pemakaian, use_container_width=True)
+        st.info("Pilih minimal satu kategori acara untuk menampilkan grafik.")
