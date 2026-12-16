@@ -206,8 +206,7 @@ if menu == "Beranda":
     st.title("Klasifikasi Motif Batik dengan CNN")
     st.write(
         "Aplikasi ini mengenali empat motif batik Indonesia menggunakan model "
-        "Convolutional Neural Network (CNN). Unggah gambar batik untuk melihat "
-        "hasil klasifikasi beserta keterangan motifnya."
+        "Convolutional Neural Network (CNN). "
     )
     st.divider()
     st.subheader("Motif yang Didukung")
