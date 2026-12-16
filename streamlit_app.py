@@ -6,7 +6,6 @@ from tensorflow.keras.models import load_model
 from PIL import Image
 import urllib.request
 import os
-import time
 import base64
 from io import BytesIO
 
@@ -19,32 +18,40 @@ h1, h2, h3 { color: #1F3A5F !important; font-weight: 600; }
 hr { border: 1px solid #D9E2EC !important; }
 .block-container {
     max-width: 1100px !important;
-    padding: 2rem 2rem !important;
+    padding: 1.5rem 2rem 2rem 2rem !important;
 }
-.stTabs [data-baseweb="tab-list"] {
-    gap: 0;
-    justify-content: center;
-    border-bottom: 1px solid #D9E2EC;
-    margin-bottom: 24px;
+
+/* Navigasi tombol kotak */
+div[role="radiogroup"] {
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 24px !important;
 }
-.stTabs [data-baseweb="tab"] {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 12px 24px;
-    color: #5A6B85 !important;
-    font-weight: 500;
-    font-size: 15px;
-}
-.stTabs [aria-selected="true"] {
-    background: transparent !important;
+div[role="radiogroup"] label {
+    background: #E8EEF7 !important;
+    border: 1px solid #D9E2EC !important;
+    border-radius: 8px !important;
+    padding: 10px 18px !important;
     color: #1F3A5F !important;
-    font-weight: 600;
-    border-bottom: 2px solid #1F3A5F;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
 }
-.stTabs [data-baseweb="tab"]:hover {
-    color: #1F3A5F !important;
+div[role="radiogroup"] label:hover {
+    background: #D6E2F0 !important;
 }
+div[role="radiogroup"] label[data-checked="true"] {
+    background: #1F3A5F !important;
+    color: white !important;
+    border-color: #1F3A5F !important;
+}
+div[role="radiogroup"] label > div:first-child {
+    display: none !important;
+}
+
 .card {
     background: white;
     border: 1px solid #D9E2EC;
@@ -69,6 +76,18 @@ hr { border: 1px solid #D9E2EC !important; }
 </style>
 """, unsafe_allow_html=True)
 
+# Header
+st.markdown("""
+<div style="display:flex; align-items:center; justify-content:space-between;
+            border-bottom:1px solid #D9E2EC; padding-bottom:12px; margin-bottom:8px;">
+    <div>
+        <div style="font-size:22px; font-weight:700; color:#1F3A5F;">Klasifikasi Motif Batik</div>
+        <div style="font-size:13px; color:#5A6B85;">Universitas Pendidikan Indonesia</div>
+    </div>
+    <div style="font-size:13px; color:#5A6B85;">Algoritma dan Pemrograman</div>
+</div>
+""", unsafe_allow_html=True)
+
 MODEL_PATH = "batik_cnn_model.h5"
 MODEL_URL = "https://github.com/zalfakhoerunissa2505-cmyk/klasifikasi-batik-cnn/releases/download/MODEL-CNN-BATIK/batik_cnn_model.h5"
 
@@ -82,7 +101,6 @@ def load_my_model():
 model = load_my_model()
 
 CLASS_NAMES = ['Kawung', 'Mega_Mendung', 'Parang', 'Truntum']
-
 DESKRIPSI = {
     'Kawung': {
         'asal': "Jawa Tengah, Yogyakarta, Surakarta",
@@ -114,9 +132,18 @@ SEBARAN = {
     'Pernikahan & Adat': {'Kawung': 320, 'Mega Mendung': 280, 'Parang': 1390, 'Truntum': 1720},
 }
 
-tab1, tab2, tab3, tab4 = st.tabs(["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif"])
+if "menu" not in st.session_state:
+    st.session_state.menu = "Beranda"
 
-with tab1:
+menu = st.radio(
+    "Navigasi",
+    ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif"],
+    horizontal=True,
+    label_visibility="collapsed",
+    key="menu"
+)
+
+if menu == "Beranda":
     st.title("Klasifikasi Motif Batik dengan CNN")
     st.write(
         "Aplikasi ini mengenali empat motif batik Indonesia menggunakan model "
@@ -132,9 +159,11 @@ with tab1:
     - **Truntum** — Kasunanan Surakarta
     """)
     st.divider()
-    st.info("Buka tab **Klasifikasi Batik** untuk mengunggah gambar dan melihat hasil prediksi.")
+    if st.button("Buka Klasifikasi Batik"):
+        st.session_state.menu = "Klasifikasi Batik"
+        st.rerun()
 
-with tab2:
+elif menu == "Identitas":
     st.title("Identitas")
     st.divider()
     col1, col2 = st.columns(2)
@@ -166,7 +195,7 @@ with tab2:
         </div>
         """, unsafe_allow_html=True)
 
-with tab3:
+elif menu == "Klasifikasi Batik":
     st.title("Klasifikasi Batik")
     uploaded = st.file_uploader("Unggah gambar batik", type=["jpg", "jpeg", "png"])
     if uploaded:
@@ -180,7 +209,6 @@ with tab3:
                 f'style="border-radius:8px; border:1px solid #D9E2EC;" />',
                 unsafe_allow_html=True
             )
-
             arr = np.array(img) / 255.0
             arr = np.expand_dims(arr, axis=0)
             preds = model.predict(arr)[0]
@@ -219,10 +247,10 @@ with tab3:
                     <div class="label">Makna Filosofi</div><div class="value">{info['makna']}</div>
                 </div>
                 """, unsafe_allow_html=True)
-
         except Exception as e:
             st.error(f"Gagal memproses gambar: {e}")
-with tab4:
+
+elif menu == "Sebaran Motif":
     st.title("Sebaran Pemakaian Motif Batik")
     st.write("Data simulasi frekuensi pemakaian motif batik berdasarkan kategori acara.")
     df = pd.DataFrame(SEBARAN).T
