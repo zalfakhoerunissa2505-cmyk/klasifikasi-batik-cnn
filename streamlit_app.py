@@ -43,31 +43,39 @@ hr {
     padding: 2.5rem 2rem 2rem 2rem !important;
 }
 
+/* Navigasi tombol lebih menonjol */
 div[role="radiogroup"] {
     flex-direction: row !important;
     justify-content: center !important;
-    gap: 10px !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
     border-bottom: none !important;
     padding-bottom: 0 !important;
     margin-bottom: 24px !important;
 }
 div[role="radiogroup"] label {
-    background: #F5EBDC !important;
-    border: 1px solid #D9C7A8 !important;
-    border-radius: 8px !important;
-    padding: 10px 18px !important;
+    background: #EADBC4 !important;
+    border: 2px solid #8B5E3C !important;
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
     color: #5A3E2B !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
     cursor: pointer !important;
+    box-shadow: 0 3px 0 #C9A66B !important;
     transition: all 0.15s ease !important;
 }
 div[role="radiogroup"] label:hover {
-    background: #EADBC4 !important;
+    background: #F5EBDC !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #C9A66B !important;
 }
 div[role="radiogroup"] label[data-checked="true"] {
     background: #8B5E3C !important;
     color: #FFF8EC !important;
-    border-color: #8B5E3C !important;
+    border-color: #5A3E2B !important;
+    box-shadow: 0 3px 0 #5A3E2B !important;
+    transform: translateY(1px);
 }
 div[role="radiogroup"] label > div:first-child {
     display: none !important;
@@ -162,7 +170,7 @@ def pindah_ke_klasifikasi():
 
 menu = st.radio(
     "Navigasi",
-    ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif", "Kamus Batik", "Tips Mengenali"],
+    ["Beranda", "Identitas", "Klasifikasi Batik", "Sebaran Motif", "Kamus Batik", "Tips Mengenali", "Tentang Aplikasi"],
     horizontal=True,
     label_visibility="collapsed",
     key="menu"
@@ -388,3 +396,39 @@ elif menu == "Tips Mengenali":
             <div class="value">{isi}</div>
         </div>
         """, unsafe_allow_html=True)
+
+elif menu == "Tentang Aplikasi":
+    st.title("Tentang Aplikasi")
+    st.write("Informasi singkat tentang aplikasi klasifikasi motif batik.")
+    st.divider()
+
+    st.subheader("Tujuan")
+    st.write(
+        "Aplikasi ini dibuat untuk membantu mengenali motif batik Indonesia "
+        "menggunakan model Convolutional Neural Network (CNN). Pengguna dapat "
+        "mengunggah gambar batik dan melihat hasil klasifikasi beserta "
+        "keterangan motifnya."
+    )
+
+    st.subheader("Fitur")
+    st.markdown("""
+    - Klasifikasi motif batik (Kawung, Mega Mendung, Parang, Truntum)
+    - Grafik skor probabilitas tiap motif
+    - Keterangan asal daerah, ciri visual, dan makna filosofi
+    - Data pemakaian motif berdasarkan kategori acara
+    - Kamus istilah batik dan tips mengenali motif
+    """)
+
+    st.subheader("Teknologi")
+    st.markdown("""
+    - Model: CNN (3 blok Conv2D + MaxPooling, Dense 128, Dense 4)
+    - Input: citra 224 × 224 piksel, RGB
+    - Framework: TensorFlow/Keras
+    - Antarmuka: Streamlit
+    """)
+
+    st.subheader("Catatan")
+    st.write(
+        "Data pemakaian motif pada menu Sebaran Motif bersifat simulasi. "
+        "Hasil klasifikasi bergantung pada kualitas gambar yang diunggah."
+    )
