@@ -47,6 +47,7 @@ if menu == "Selamat Datang":
     st.write("Silakan pilih menu di sidebar untuk mulai menggunakan aplikasi.")
 
 elif menu == "Identitas":
+    st.title("Identitas")
     st.markdown("""
     <div style="background: linear-gradient(135deg, #EAF3FF, #FFFFFF);
                 padding: 24px; border-radius: 16px;
@@ -66,15 +67,7 @@ elif menu == "Identitas":
         </ul>
     </div>
     """, unsafe_allow_html=True)
-    st.title("Identitas")
-    st.markdown("""
-    - **Nama:** Zalfa Khoerunissa
-    - **NIM:** 2603101
-    - **Kelas:** Fisika-1A
-    - **Mata Kuliah:** Algoritma dan Pemrograman
-    - **Dosen Pengampu:** Dr. Selly Feranie, M.Si; Lathifa Nur Ramdhania, M.Sc
-    - **Universitas:** Universitas Pendidikan Indonesia
-    """)
+    
 
 elif menu == "Klasifikasi Batik":
     st.title("Klasifikasi Batik")
