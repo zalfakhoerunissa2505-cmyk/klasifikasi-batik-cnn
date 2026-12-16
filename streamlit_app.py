@@ -81,7 +81,7 @@ with tab3:
     if uploaded:
         try:
             img = Image.open(uploaded).convert("RGB").resize((224, 224))
-            st.image(img, caption="Gambar yang diunggah", width=300)
+            st.image(img, caption="Gambar yang diunggah")
             arr = np.array(img) / 255.0
             arr = np.expand_dims(arr, axis=0)
             preds = model.predict(arr)[0]
